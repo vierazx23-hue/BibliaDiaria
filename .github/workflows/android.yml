@@ -38,4 +38,3 @@ jobs:
         with:
           name: BibliaDiaria-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-0
