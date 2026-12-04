@@ -1,3 +1,4 @@
+
 name: Crear APK BibliaDiaria
 
 on:
@@ -17,13 +18,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar Android 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Comprobar Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -38,3 +38,5 @@ jobs:
         with:
           name: BibliaDiaria-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+0
